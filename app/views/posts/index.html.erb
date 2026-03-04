@@ -1,0 +1,29 @@
+<div class="index-container">
+
+  <h1 class="page-title">All Blogs</h1>
+
+  <div class="posts-grid">
+    <% @posts.each do |post| %>
+      <div class="post-card">
+
+        <h2 class="post-title"><%= post.title %></h2>
+
+        <p class="post-preview">
+          <%= truncate(post.content, length: 140) %>
+        </p>
+
+        <div class="post-buttons">
+          <%= link_to "Read", post_path(post), class: "btn-read" %>
+          <%= link_to "Edit", edit_post_path(post), class: "btn-edit" %>
+
+          <%= button_to "Delete", post_path(post),
+                method: :delete,
+                data: { confirm: "Are you sure?" },
+                class: "btn-delete" %>
+        </div>
+
+      </div>
+    <% end %>
+  </div>
+
+</div>

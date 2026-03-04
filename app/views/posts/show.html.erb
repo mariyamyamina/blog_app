@@ -1,0 +1,14 @@
+<div class="show-container">
+
+  <h1 class="show-title"><%= @post.title %></h1>
+
+  <div class="show-content">
+    <%= simple_format(@post.content) %>
+  </div>
+
+  <div class="show-actions">
+    <%= link_to "Edit", edit_post_path(@post), class: "btn-edit" %>
+    <%= link_to "Back", posts_path, class: "btn-back" %>
+  </div>
+
+</div>
